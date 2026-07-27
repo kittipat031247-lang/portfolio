@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - กิตติพัฒน์ สินมหัตก้องภพ</title>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts (Kanit) -->
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ==================== THEME & VARIABLES ==================== */
+        :root {
+            --primary-color: #054a29;   /* เขียวเข้ม PIM */
+            --primary-light: #0e6b37;  /* เขียวสว่าง */
+            --accent-gold: #c59b27;    /* สีทอง/เหลือง */
+            --bg-light: #f4f7f4;       /* พื้นหลังขาวอมเขียวอ่อน */
+            --card-bg: #ffffff;        /* พื้นหลังการ์ด */
+            --text-main: #2b302c;      /* สีอักษรหลัก */
+            --text-muted: #5a655d;     /* สีอักษรรอง */
+            --border-color: #e1e8e2;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Kanit', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* ==================== NAVIGATION ==================== */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(5, 74, 41, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+
+        .logo {
+            color: #fff;
+            font-weight: 700;
+            font-size: 1.3rem;
+            letter-spacing: 1px;
+        }
+
+        .logo span { color: var(--accent-gold); }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-gold);
+        }
+
+        /* ==================== HERO / PROFILE SECTION ==================== */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-light) 100%);
+            color: #fff;
+            padding: 120px 2rem 80px 2rem;
+            text-align: center;
+            border-bottom-left-radius: 40px;
+            border-bottom-right-radius: 40px;
+        }
+
+        .hero-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* ตกแต่งรูปโปรไฟล์ - ป้องกันรูปเบี้ยวด้วย object-fit: cover */
+        .profile-img-container {
+            position: relative;
+            width: 200px;
+            height: 200px;
+            margin-bottom: 1.5rem;
+        }
+
+        .profile-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* สเกลรูปให้อยู่ในวงกลมสมบูรณ์แบบไม่สัดส่วนผิดเพี้ยน */
+            object-position: center top; /* เน้นโฟกัสส่วนบน/ใบหน้า */
+            border-radius: 50%;
+            border: 5px solid var(--accent-gold);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease;
+            background-color: #e0e0e0;
+        }
+
+        .profile-img:hover {
+            transform: scale(1.03);
+        }
+
+        .hero h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero h2 {
+            font-size: 1.2rem;
+            color: var(--accent-gold);
+            font-weight: 400;
+            margin-bottom: 1rem;
+        }
+
+        .quote-box {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            border-left: 4px solid var(--accent-gold);
+            max-width: 600px;
+            font-style: italic;
+            margin-top: 1rem;
+        }
+
+        /* ==================== CONTAINER & SECTIONS ==================== */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 4rem 1.5rem;
+        }
+
+        section {
+            margin-bottom: 4rem;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            border-bottom: 3px solid var(--accent-gold);
+            display: inline-block;
+            padding-bottom: 0.3rem;
+            margin-bottom: 2rem;
+        }
+
+        /* ==================== 1. PERSONAL INFO & ABOUT ME ==================== */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .info-card {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            border-top: 4px solid var(--primary-color);
+        }
+
+        .info-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .info-list { list-style: none; }
+        .info-list li {
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .info-list i { color: var(--primary-light); width: 20px; }
+
+        /* ==================== 3. SKILLS ==================== */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .skill-box {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+
+        .skill-box h3 {
+            color: var(--primary-color);
+            margin-bottom: 1.2rem;
+            border-bottom: 2px solid var(--bg-light);
+            padding-bottom: 0.5rem;
+        }
+
+        .software-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 1.5rem;
+        }
+
+        .soft-tag {
+            background: var(--bg-light);
+            color: var(--primary-color);
+            padding: 8px 14px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid var(--border-color);
+        }
+
+        .skill-tags-list { list-style: none; }
+        .skill-tags-list li {
+            margin-bottom: 0.6rem;
+            padding-left: 1.2rem;
+            position: relative;
+        }
+        .skill-tags-list li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--accent-gold);
+            font-weight: bold;
+        }
+
+        /* ==================== 4. ACTIVITIES & PORTFOLIO IMAGES ==================== */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .portfolio-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .portfolio-card:hover { transform: translateY(-5px); }
+
+        /* ปรับแต่งกล่องรูปผลงาน/กิจกรรม */
+        .portfolio-img-wrap {
+            width: 100%;
+            height: 220px;
+            overflow: hidden;
+            background-color: #e9ecef;
+            position: relative;
+        }
+
+        .portfolio-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* ตัดครอปรูปให้พอดีกรอบอย่างสวยงาม */
+            transition: transform 0.5s ease;
+        }
+
+        .portfolio-card:hover .portfolio-img {
+            transform: scale(1.08); /* เอฟเฟกต์ขยายรูปเมื่อนำเมาส์ไปชี้ */
+        }
+
+        .portfolio-content { padding: 1.5rem; }
+        .portfolio-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+        .portfolio-desc {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        /* ==================== 5. EDUCATION & LOGOS ==================== */
+        .education-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .edu-card {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        /* ปรับแต่งโลโก้สถานศึกษา - ใช้ object-fit: contain ป้องกันโลโก้ถูกตัดขอบ */
+        .edu-logo-wrap {
+            width: 90px;
+            height: 90px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #fff;
+            border-radius: 12px;
+            padding: 5px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            border: 1px solid var(--border-color);
+        }
+
+        .edu-logo {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain; /* คงอัตราส่วนโลโก้ไว้ ไม่ให้ถูกยืด/บีบ */
+        }
+
+        .edu-details h3 { color: var(--primary-color); font-size: 1.1rem; }
+        .edu-details p { font-size: 0.95rem; color: var(--text-muted); }
+        .gpa-badge {
+            display: inline-block;
+            background: var(--primary-light);
+            color: #fff;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            margin-top: 0.5rem;
+            font-weight: 500;
+        }
+
+        /* ==================== 6. WORK EXPERIENCE ==================== */
+        .timeline {
+            position: relative;
+            padding-left: 2rem;
+            border-left: 3px solid var(--primary-light);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 2rem;
+        }
+
+        .timeline-item::before {
+            content: "";
+            position: absolute;
+            left: -2.6rem;
+            top: 5px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: var(--accent-gold);
+            border: 3px solid var(--primary-color);
+        }
+
+        .timeline-card {
+            background: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+
+        .timeline-card h3 { color: var(--primary-color); font-size: 1.1rem; }
+        .timeline-duration {
+            font-size: 0.85rem;
+            color: var(--accent-gold);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        /* ==================== 7. CONTACT ==================== */
+        .contact-section {
+            background: var(--primary-color);
+            color: #fff;
+            padding: 3rem 2rem;
+            border-radius: 20px;
+            text-align: center;
+        }
+
+        .contact-section .section-title {
+            color: #fff;
+            border-bottom-color: var(--accent-gold);
+        }
+
+        .contact-grid {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .contact-btn {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            padding: 1rem 1.8rem;
+            border-radius: 30px;
+            text-decoration: none;
+            transition: background 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .contact-btn:hover {
+            background: var(--accent-gold);
+            color: var(--primary-color);
+        }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero h1 { font-size: 1.8rem; }
+            .edu-card { flex-direction: column; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">KITTIPAT <span>PORTFOLIO</span></div>
+            <ul class="nav-links">
+                <li><a href="#about">เกี่ยวกับฉัน</a></li>
+                <li><a href="#skills">ทักษะ</a></li>
+                <li><a href="#portfolio">ผลงาน</a></li>
+                <li><a href="#education">การศึกษา</a></li>
+                <li><a href="#experience">การทำงาน</a></li>
+                <li><a href="#contact">ติดต่อ</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- HERO / PROFILE SECTION -->
+    <header class="hero">
+        <div class="hero-container">
+            
+            <!-- [1] ตำแหน่งรูปโปรไฟล์ -->
+            <div class="profile-img-container">
+                <img src="profile.jpg" 
+                     alt="นาย กิตติพัฒน์ สินมหัตก้องภพ" 
+                     class="profile-img"
+                     onerror="this.onerror=null; this.src='https://via.placeholder.com/200/054a29/ffffff?text=Profile+Image';">
+            </div>
+
+            <h1>นาย กิตติพัฒน์ สินมหัตก้องภพ</h1>
+            <h2>Food Business Management Student | Panyapiwat Institute of Management</h2>
+            <div class="quote-box">
+                "มุ่งมั่นเรียนรู้ พัฒนาตนเองอย่างต่อเนื่อง พร้อมสร้างคุณค่า และเติบโตไปกับทุกโอกาส"
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+
+        <!-- SECTION 1 & 2: ข้อมูลส่วนตัว & เกี่ยวกับฉัน -->
+        <section id="about">
+            <div class="info-grid">
+                <div class="info-card">
+                    <h3><i class="fa-solid fa-user"></i> ข้อมูลส่วนตัว</h3>
+                    <ul class="info-list">
+                        <li><i class="fa-solid fa-id-card"></i> <strong>ชื่อ-นามสกุล:</strong> นาย กิตติพัฒน์ สินมหัตก้องภพ</li>
+                        <li><i class="fa-solid fa-cake-candles"></i> <strong>วันเกิด:</strong> 03 ธันวาคม พ.ศ. 2547</li>
+                        <li><i class="fa-solid fa-phone"></i> <strong>เบอร์โทรศัพท์:</strong> 095 551 0154</li>
+                        <li><i class="fa-solid fa-envelope"></i> <strong>Email:</strong> Kittipat031247@gmail.com</li>
+                        <li><i class="fa-brands fa-line"></i> <strong>Line ID:</strong> Kittipat031247 / Pakkrachan</li>
+                    </ul>
+                </div>
+
+                <div class="info-card">
+                    <h3><i class="fa-solid fa-address-card"></i> เกี่ยวกับฉัน</h3>
+                    <p style="text-align: justify; color: var(--text-muted);">
+                        แฟ้มสะสมผลงานฉบับนี้จัดทำขึ้นเพื่อรวบรวมประวัติส่วนตัว ประวัติการศึกษา ประสบการณ์การทำงาน ทักษะ ความสามารถ และผลงานที่สะท้อนถึงความรู้ ความตั้งใจ และการพัฒนาตนเองอย่างต่อเนื่องของผู้จัดทำ โดยมีความสนใจในด้านการบริหารจัดการ การพัฒนาตนเอง และพร้อมนำความรู้ประสบการณ์มาประยุกต์ใช้เพื่อสร้างคุณค่าสู่การเติบโตไปพร้อมกับองค์กร
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: ความสามารถ -->
+        <section id="skills">
+            <h2 class="section-title">ความสามารถ (Skills)</h2>
+            <div class="skills-grid">
+                
+                <div class="skill-box">
+                    <h3><i class="fa-solid fa-laptop-code"></i> ความสามารถด้านโปรแกรม & เครื่องมือ</h3>
+                    <div class="software-tags">
+                        <span class="soft-tag"><i class="fa-file-word"></i> MS Word</span>
+                        <span class="soft-tag"><i class="fa-file-excel"></i> MS Excel (PivotTable / Formulas)</span>
+                        <span class="soft-tag"><i class="fa-file-powerpoint"></i> PowerPoint</span>
+                        <span class="soft-tag"><i class="fa-palette"></i> Canva Workspace</span>
+                        <span class="soft-tag"><i class="fa-solid fa-image"></i> Photoshop</span>
+                        <span class="soft-tag"><i class="fa-video"></i> CapCut</span>
+                        <span class="soft-tag"><i class="fa-brands fa-google"></i> Google Workspace</span>
+                        <span class="soft-tag"><i class="fa-solid fa-robot"></i> AI (ChatGPT / Copilot)</span>
+                    </div>
+                    <ul class="skill-tags-list">
+                        <li>การประสานงานภายในองค์กรและจัดการเอกสาร</li>
+                        <li>การวิจัยและพัฒนาผลิตภัณฑ์ (R&D)</li>
+                        <li>การวิเคราะห์ข้อมูล จัดทำตารางสรุปผล</li>
+                        <li>งานออกแบบเชิงสร้างสรรค์ สื่อประชาสัมพันธ์ บรรจุภัณฑ์</li>
+                    </ul>
+                </div>
+
+                <div class="skill-box">
+                    <h3><i class="fa-solid fa-brain"></i> Soft Skills & จุดเด่น (Strengths)</h3>
+                    <ul class="skill-tags-list">
+                        <li>ภาวะผู้นำและการบริหารจัดการทีม</li>
+                        <li>การทำงานเป็นทีมร่วมกับผู้อื่นได้อย่างมีประสิทธิภาพ</li>
+                        <li>การแก้ไขปัญหาและการตัดสินใจอย่างเป็นระบบ</li>
+                        <li>การบริหารจัดการเวลาอย่างเป็นมืออาชีพ</li>
+                        <li>ทักษะการสื่อสาร การนำเสนอ และการประสานงาน</li>
+                        <li>มีความละเอียดรอบคอบ และรับแรงกดดันได้ดี</li>
+                        <li>ความคิดสร้างสรรค์ พร้อมเรียนรู้สิ่งใหม่เสมอ</li>
+                    </ul>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SECTION 4: [3] รูปผลงานและกิจกรรม -->
+        <section id="portfolio">
+            <h2 class="section-title">ผลงานและกิจกรรมที่โดดเด่น</h2>
+            <div class="portfolio-grid">
+                
+                <!-- Activity Card 1 -->
+                <div class="portfolio-card">
+                    <div class="portfolio-img-wrap">
+                        <img src="project1.jpg" alt="การแข่งขัน FIM CONTEST 2025" class="portfolio-img"
+                             onerror="this.onerror=null; this.src='https://via.placeholder.com/400x250/054a29/ffffff?text=FIM+CONTEST+2025';">
+                    </div>
+                    <div class="portfolio-content">
+                        <div class="portfolio-title">การแข่งขันนวัตกรรมผลิตภัณฑ์อาหาร (Best Presentation Award)</div>
+                        <div class="portfolio-desc">
+                            เข้าร่วมการแข่ง FIM CONTEST 2025 พัฒนานวัตกรรมผลิตภัณฑ์ตั้งแต่การค้นคว้า วัตถุดิบ การทดลอง จนผ่านเข้ารอบ 10 ทีมสุดท้าย และได้รับรางวัลชนะเลิศด้านสื่อนำเสนอ (Best Presentation Award)
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Activity Card 2 -->
+                <div class="portfolio-card">
+                    <div class="portfolio-img-wrap">
+                        <img src="project2.jpg" alt="รางวัลชนะเลิศอันดับ 1 นวัตกรรมอาหารทางเลือก" class="portfolio-img"
+                             onerror="this.onerror=null; this.src='https://via.placeholder.com/400x250/0e6b37/ffffff?text=Regional+Award';">
+                    </div>
+                    <div class="portfolio-content">
+                        <div class="portfolio-title">ชนะเลิศอันดับ 1 นวัตกรรมอาหารทางเลือกระดับภูมิภาค</div>
+                        <div class="portfolio-desc">
+                            เป็นตัวแทนระดับจังหวัดแข่งขันนวัตกรรมผลิตภัณฑ์อาหาร และคว้ารางวัลชนะเลิศอันดับ 1 ด้านนวัตกรรมอาหารทางเลือกระดับภูมิภาค (ระดับ ปวช.)
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Activity Card 3 -->
+                <div class="portfolio-card">
+                    <div class="portfolio-img-wrap">
+                        <img src="project3.jpg" alt="ตัวแทนคณะ Open House" class="portfolio-img"
+                             onerror="this.onerror=null; this.src='https://via.placeholder.com/400x250/c59b27/ffffff?text=PIM+Open+House';">
+                    </div>
+                    <div class="portfolio-content">
+                        <div class="portfolio-title">ตัวแทนคณะเข้าร่วมกิจกรรม Open House</div>
+                        <div class="portfolio-desc">
+                            ทำหน้าที่ให้ข้อมูล แนะนำหลักสูตรการเรียน และโอกาสในการพัฒนาศักยภาพแก่ผู้สนใจและนักเรียนระดับมัธยมศึกษา
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Activity Card 4 -->
+                <div class="portfolio-card">
+                    <div class="portfolio-img-wrap">
+                        <img src="project4.jpg" alt="กรรมการจัดกิจกรรมคณะ" class="portfolio-img"
+                             onerror="this.onerror=null; this.src='https://via.placeholder.com/400x250/054a29/ffffff?text=Student+Committee';">
+                    </div>
+                    <div class="portfolio-content">
+                        <div class="portfolio-title">คณะกรรมการจัดกิจกรรมภายในคณะ & รับน้อง</div>
+                        <div class="portfolio-desc">
+                            ร่วมวางแผนการดำเนินงาน จัดเตรียมสถานที่ และประสานงานดูแลกิจกรรมรับน้อง กิจกรรมบายเนียร์ และ New Gen Model Contest
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Activity Card 5 -->
+                <div class="portfolio-card">
+                    <div class="portfolio-img-wrap">
+                        <img src="project5.jpg" alt="สนับสนุนงานประชุมกระทรวงศึกษาธิการ" class="portfolio-img"
+                             onerror="this.onerror=null; this.src='https://via.placeholder.com/400x250/0e6b37/ffffff?text=Ministry+of+Education';">
+                    </div>
+                    <div class="portfolio-content">
+                        <div class="portfolio-title">ตัวแทนสนับสนุนการจัดงานประชุม ณ กระทรวงศึกษาธิการ</div>
+                        <div class="portfolio-desc">
+                            ปฏิบัติหน้าที่สนับสนุนการจัดประชุม จัดเตรียมสถานที่ ให้บริการอาหารและเครื่องดื่มแก่ผู้เข้าร่วมประชุมอย่างเป็นมืออาชีพ
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Activity Card 6 -->
+                <div class="portfolio-card">
+                    <div class="portfolio-img-wrap">
+                        <img src="project6.jpg" alt="กิจกรรมจิตอาสาเพื่อสังคม" class="portfolio-img"
+                             onerror="this.onerror=null; this.src='https://via.placeholder.com/400x250/c59b27/ffffff?text=Volunteer+Activity';">
+                    </div>
+                    <div class="portfolio-content">
+                        <div class="portfolio-title">กิจกรรมจิตอาสาเพื่อสังคม</div>
+                        <div class="portfolio-desc">
+                            ร่วมจัดเตรียมและแจกจ่ายอาหารแก่ประชาชนเนื่องในโอกาสวันเฉลิมพระชนมพรรษา และการทำบุญถวายสังฆทานเพื่อส่งเสริมจิตสาธารณะ
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SECTION 5: [2] โลโก้สถานศึกษา -->
+        <section id="education">
+            <h2 class="section-title">ประวัติการศึกษา (Education)</h2>
+            <div class="education-grid">
+                
+                <!-- PIM Logo Card -->
+                <div class="edu-card">
+                    <div class="edu-logo-wrap">
+                        <img src="pim-logo.png" alt="สถาบันการจัดการปัญญาภิวัฒน์" class="edu-logo"
+                             onerror="this.onerror=null; this.src='https://via.placeholder.com/100/054a29/ffffff?text=PIM';">
+                    </div>
+                    <div class="edu-details">
+                        <h3>สถาบันการจัดการปัญญาภิวัฒน์ (PIM)</h3>
+                        <p><strong>สาขา:</strong> การจัดการธุรกิจอาหาร (Food Business Management)</p>
+                        <p style="font-size: 0.85rem; margin-top: 4px;">เน้นการเรียนรู้ระบบคุณภาพอาหาร โภชนาการ และการพัฒนานวัตกรรมอาหาร</p>
+                        <span class="gpa-badge">GPA: 3.97</span>
+                    </div>
+                </div>
+
+                <!-- BC-BAT Logo Card -->
+                <div class="edu-card">
+                    <div class="edu-logo-wrap">
+                        <img src="bcbat-logo.png" alt="วิทยาลัยบริหารธุรกิจและการท่องเที่ยวกรุงเทพ" class="edu-logo"
+                             onerror="this.onerror=null; this.src='https://via.placeholder.com/100/0e6b37/ffffff?text=BC-BAT';">
+                    </div>
+                    <div class="edu-details">
+                        <h3>วิทยาลัยบริหารธุรกิจและการท่องเที่ยวกรุงเทพ</h3>
+                        <p><strong>สาขา:</strong> การโรงแรม MEP (Mini English Program)</p>
+                        <p style="font-size: 0.85rem; margin-top: 4px;">เน้นทักษะด้าน Food Production, Bakery, Beverage & Hospitality</p>
+                        <span class="gpa-badge">GPA: 3.92</span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SECTION 6: ประวัติการทำงาน -->
+        <section id="experience">
+            <h2 class="section-title">ประวัติการทำงาน (Work Experience)</h2>
+            <div class="timeline">
+                
+                <div class="timeline-item">
+                    <div class="timeline-card">
+                        <h3>Seven Eleven (7-Eleven)</h3>
+                        <div class="timeline-duration"><i class="fa-solid fa-clock"></i> ฝึกงานรวม 12 เดือน + 9 เดือน</div>
+                        <p>ปฏิบัติงานด้านการจัดการร้าน การบริการลูกค้า ควบคุมสต็อกสินค้า และการทำงานร่วมกับทีมงานอย่างเป็นระบบ</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-card">
+                        <h3>BC-BAT Hotel</h3>
+                        <div class="timeline-duration"><i class="fa-solid fa-clock"></i> ฝึกงาน 6 เดือน</div>
+                        <p>เรียนรู้การปฏิบัติงานด้านการโรงแรม งานบริการส่วนหน้า การต้อนรับ และมาตรฐานการดูแลลูกค้า</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-card">
+                        <h3>Steak Lung Yik (สเต๊กลุงหยิก)</h3>
+                        <div class="timeline-duration"><i class="fa-solid fa-clock"></i> ทำงาน 6 เดือน</div>
+                        <p>ดูแลการจัดเตรียมวัตถุดิบ การประกอบอาหาร และการจัดการงานในครัวให้เป็นไปตามมาตรฐาน</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-card">
+                        <h3>Aluna Cafe</h3>
+                        <div class="timeline-duration"><i class="fa-solid fa-clock"></i> ทำงาน 4 เดือน</div>
+                        <p>ดูแลงานบริการเครื่องดื่ม ต้อนรับลูกค้า และการจัดการความเรียบร้อยภายในคาเฟ่</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-card">
+                        <h3>The Lion Academy</h3>
+                        <div class="timeline-duration"><i class="fa-solid fa-clock"></i> ฝึกงาน 3 สัปดาห์</div>
+                        <p>เรียนรู้ทักษะการประสานงาน และการทำงานร่วมกับทีมในสภาพแวดล้อมจริง</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SECTION 7: ช่องทางการติดต่อ -->
+        <section id="contact">
+            <div class="contact-section">
+                <h2 class="section-title">ช่องทางการติดต่อ (Contact)</h2>
+                <p>ยินดีต้อนรับทุกโอกาสในการทำงานและสร้างสรรค์สิ่งใหม่ร่วมกันครับ</p>
+                <div class="contact-grid">
+                    <a href="tel:0955510154" class="contact-btn">
+                        <i class="fa-solid fa-phone fa-lg"></i>
+                        <span>095-551-0154</span>
+                    </a>
+                    <a href="mailto:Kittipat031247@gmail.com" class="contact-btn">
+                        <i class="fa-solid fa-envelope fa-lg"></i>
+                        <span>Kittipat031247@gmail.com</span>
+                    </a>
+                    <a href="#" class="contact-btn">
+                        <i class="fa-brands fa-line fa-lg"></i>
+                        <span>Line: Kittipat031247</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 Kittipat Sinhmatkongpop. All Rights Reserved.</p>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if(target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
